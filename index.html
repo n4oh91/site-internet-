@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071329">
+  <meta name="description" content="Un hommage indépendant à la culture des tribunes parisiennes : passion, chants et histoire des supporters du PSG.">
+  <title>Paris en tribune — La passion en bleu et rouge</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #071329;
+      --navy-light: #102344;
+      --red: #ef3340;
+      --blue: #1d5ddb;
+      --white: #f5f4ef;
+      --muted: #a7b2c5;
+      --line: rgba(245, 244, 239, .16);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topline {
+      padding: 11px 24px;
+      background: var(--red);
+      color: white;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .68rem;
+      font-weight: 800;
+    }
+    header {
+      position: absolute;
+      z-index: 5;
+      top: 42px;
+      left: 0;
+      width: 100%;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-size: .78rem;
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 50%;
+      color: white;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      letter-spacing: -.08em;
+    }
+    .brand small {
+      display: block;
+      margin-top: 5px;
+      color: #c3ccda;
+      font-size: .57rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a {
+      text-decoration: none;
+      color: #e2e7ef;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: #ff6570; }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: white;
+      padding: 10px 12px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .7rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 780px;
+      height: min(920px, 100svh);
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 48%, rgba(32,90,178,.36), transparent 34%),
+        linear-gradient(110deg, #071329 5%, rgba(7,19,41,.82) 48%, rgba(7,19,41,.18) 100%),
+        linear-gradient(180deg, #132950 0%, #09172e 64%, #071329 100%);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      width: min(72vw, 900px);
+      aspect-ratio: 1;
+      right: -2%;
+      top: 11%;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 0 0 36px rgba(255,255,255,.025), 0 0 0 100px rgba(255,255,255,.02);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      content: "PARIS";
+      right: 3%;
+      top: 22%;
+      color: rgba(255,255,255,.045);
+      font-size: clamp(8rem, 27vw, 26rem);
+      line-height: .8;
+      font-weight: 900;
+      letter-spacing: -.09em;
+      writing-mode: vertical-rl;
+    }
+    .stadium-lights {
+      position: absolute;
+      top: 28%;
+      right: 13%;
+      width: 230px;
+      height: 90px;
+      opacity: .8;
+      background: radial-gradient(ellipse, rgba(255,255,255,.2), transparent 68%);
+      filter: blur(8px);
+    }
+    .hero-content { padding: 0 0 100px; max-width: 760px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: #ff6570;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-family: var(--serif);
+      font-size: clamp(4rem, 9.5vw, 8.5rem);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: .88;
+    }
+    h1 em { color: #ff4d5a; font-weight: 400; }
+    .hero-copy {
+      max-width: 450px;
+      margin: 27px 0 31px;
+      color: #c5cede;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .72rem;
+      font-weight: 800;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: #d91e2c; transform: translateY(-2px); }
+    .button span { font-size: 1rem; }
+    .hero-index {
+      position: absolute;
+      right: max(24px, calc((100vw - 1180px) / 2));
+      bottom: 105px;
+      color: #bec8d8;
+      font-size: .66rem;
+      letter-spacing: .2em;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+    }
+
+    .ticker {
+      overflow: hidden;
+      padding: 17px 0;
+      background: var(--red);
+      color: white;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      align-items: center;
+      animation: ticker 34s linear infinite;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      white-space: nowrap;
+    }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 32px; }
+    .ticker-track span::after { content: "✦"; font-family: var(--sans); font-size: .7rem; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    section { scroll-margin-top: 30px; }
+    .intro { padding: 122px 0 128px; }
+    .section-label {
+      margin: 0 0 24px;
+      color: #ff6570;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; }
+    .intro h2, .history h2, .tribune h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+    .intro h2 { font-size: clamp(2.7rem, 5vw, 5.2rem); }
+    .intro h2 em { color: #ff6570; }
+    .intro-text { padding-top: 42px; }
+    .intro-text p {
+      margin: 0 0 20px;
+      color: #c0cada;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    .intro-text p:first-child { color: var(--white); font-family: var(--serif); font-size: 1.45rem; line-height: 1.45; }
+
+    .history {
+      padding: 105px 0 120px;
+      background: #0c1c37;
+    }
+    .history-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 62px; }
+    .history h2 { max-width: 500px; font-size: clamp(3rem, 6vw, 5.7rem); }
+    .history-head > p { max-width: 280px; margin: 0 0 5px; color: var(--muted); line-height: 1.7; font-size: .9rem; }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+    .moment { position: relative; padding: 28px 34px 0 0; }
+    .moment::before {
+      position: absolute;
+      top: -5px;
+      left: 0;
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 5px #0c1c37;
+    }
+    .moment time { display: block; margin: 0 0 19px; color: #ff6570; font-family: var(--serif); font-size: 2.8rem; }
+    .moment h3 { margin: 0 0 12px; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+    .moment p { max-width: 300px; margin: 0; color: var(--muted); line-height: 1.7; font-size: .88rem; }
+
+    .tribune { padding: 122px 0 128px; }
+    .tribune-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 52px; }
+    .tribune h2 { max-width: 650px; font-size: clamp(3.2rem, 7vw, 6.8rem); }
+    .tribune-intro { max-width: 290px; color: var(--muted); line-height: 1.7; font-size: .9rem; }
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .value {
+      min-height: 230px;
+      padding: 30px;
+      background: var(--navy);
+      transition: background .2s ease;
+    }
+    .value:hover { background: #0c1c37; }
+    .value-number { color: #ff6570; font-family: var(--serif); font-size: 1.2rem; }
+    .value h3 { margin: 35px 0 11px; font-family: var(--serif); font-size: 1.7rem; font-weight: 400; }
+    .value p { max-width: 280px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+
+    .closing {
+      position: relative;
+      overflow: hidden;
+      padding: 104px 0;
+      background: linear-gradient(105deg, #143d88, #0b1c39 70%);
+    }
+    .closing::after {
+      position: absolute;
+      content: "PARIS";
+      right: -2%;
+      bottom: -31%;
+      color: rgba(255,255,255,.045);
+      font-size: clamp(7rem, 23vw, 21rem);
+      font-weight: 900;
+      letter-spacing: -.1em;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .closing-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .closing h2 { max-width: 650px; margin: 0; font-family: var(--serif); font-size: clamp(2.7rem, 6vw, 5.4rem); font-weight: 400; line-height: .98; letter-spacing: -.05em; }
+    .closing h2 em { color: #ff6570; }
+    .closing p { max-width: 280px; margin: 18px 0 0; color: #c5cede; line-height: 1.7; font-size: .88rem; }
+    .closing .button { flex-shrink: 0; }
+
+    footer { padding: 28px 0; background: #050e1d; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: #dfe5ed; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    footer p { margin: 0; color: #8491a5; font-size: .72rem; line-height: 1.5; text-align: right; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 560px); }
+      .topline { font-size: .58rem; }
+      header { top: 38px; }
+      .nav { min-height: 72px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 71px;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 20px;
+        background: #071329;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 15px 0; border-top: 1px solid var(--line); }
+      .hero { min-height: 700px; height: 92svh; }
+      .hero-content { padding-bottom: 76px; }
+      .hero-index { bottom: 34px; right: 20px; }
+      .hero::before { width: 95vw; right: -34%; top: 12%; }
+      .hero::after { right: -5%; top: 22%; }
+      .intro, .tribune { padding: 84px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 20px; }
+      .intro-text { padding-top: 8px; }
+      .history { padding: 82px 0 88px; }
+      .history-head, .tribune-head { display: block; margin-bottom: 42px; }
+      .history-head > p, .tribune-intro { margin-top: 22px; }
+      .timeline { grid-template-columns: 1fr; margin-left: 5px; border-top: 0; border-left: 1px solid var(--line); }
+      .moment { padding: 0 0 34px 26px; }
+      .moment::before { top: 8px; left: -5px; }
+      .moment time { margin-bottom: 9px; font-size: 2.2rem; }
+      .values { grid-template-columns: 1fr; }
+      .value { min-height: 190px; }
+      .value h3 { margin-top: 22px; }
+      .closing { padding: 80px 0; }
+      .closing-inner { display: block; }
+      .closing .button { margin-top: 28px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      footer p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">Une passion, une ville, une tribune — Paris</div>
+
+  <header>
+    <nav class="nav wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Paris en tribune, accueil">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Paris en tribune<small>La passion en bleu et rouge</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#histoire">Histoire</a>
+        <a href="#tribune">La tribune</a>
+        <a href="#esprit">L’esprit parisien</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="stadium-lights" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Au rythme de la capitale</p>
+        <h1 id="hero-title">Le cœur<br>bat en <em>tribune.</em></h1>
+        <p class="hero-copy">Des chants qui résonnent, des couleurs qui rassemblent, et Paris dans la voix. Plongée au cœur de la culture des supporters du PSG.</p>
+        <a class="button" href="#histoire">Découvrir l’histoire <span aria-hidden="true">→</span></a>
+      </div>
+      <span class="hero-index" aria-hidden="true">48° 50′ 29″ N — 2° 15′ 11″ E</span>
+    </section>
+
+    <div class="ticker" aria-label="Paris, à jamais">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Paris est magique</span><span>Une ville, une passion</span><span>Bleu et rouge, toujours</span><span>Paris est magique</span><span>Une ville, une passion</span><span>Bleu et rouge, toujours</span>
+      </div>
+    </div>
+
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <div class="intro-grid">
+        <div>
+          <p class="section-label">Bien plus qu’un match</p>
+          <h2 id="intro-title">Une voix.<br>Des milliers.<br><em>Paris.</em></h2>
+        </div>
+        <div class="intro-text">
+          <p>Dans les tribunes, chaque soir de match devient un rendez-vous avec la ville.</p>
+          <p>Les supporters donnent au football sa bande-son : un refrain repris à l’unisson, une écharpe levée, une émotion partagée. Cette ferveur populaire fait partie de l’histoire du Paris Saint-Germain et de son lien avec la capitale.</p>
+          <p>Un regard indépendant sur une culture vivante, façonnée par des générations de passionnés — au stade comme partout où Paris se rassemble.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="history" id="histoire" aria-labelledby="history-title">
+      <div class="wrap">
+        <div class="history-head">
+          <div>
+            <p class="section-label">Des tribunes, une mémoire</p>
+            <h2 id="history-title">Le fil d’une<br>histoire parisienne.</h2>
+          </div>
+          <p>Quelques repères pour comprendre comment la passion des tribunes s’est inscrite dans le paysage du club.</p>
+        </div>
+        <div class="timeline">
+          <article class="moment">
+            <time datetime="1985">1985</time>
+            <h3>Les premiers groupes</h3>
+            <p>Les supporters organisés prennent place au Parc des Princes et font grandir une culture de tribune aux couleurs de Paris.</p>
+          </article>
+          <article class="moment">
+            <time>Les années 90</time>
+            <h3>Une identité s’affirme</h3>
+            <p>Chants, tifos et rendez-vous les jours de match façonnent des habitudes et une identité propre aux tribunes parisiennes.</p>
+          </article>
+          <article class="moment">
+            <time datetime="2016">2016</time>
+            <h3>Un nouvel élan collectif</h3>
+            <p>Le Collectif Ultras Paris voit le jour et accompagne le retour d’une animation populaire organisée au Parc des Princes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tribune wrap" id="tribune" aria-labelledby="tribune-title">
+      <div class="tribune-head">
+        <div>
+          <p class="section-label">La culture des tribunes</p>
+          <h2 id="tribune-title">La passion se<br>vit ensemble.</h2>
+        </div>
+        <p class="tribune-intro">Une tribune, c’est un collectif. Chacun y apporte sa voix, son énergie et son respect des autres.</p>
+      </div>
+      <div class="values">
+        <article class="value">
+          <span class="value-number">01 /</span>
+          <h3>Les chants</h3>
+          <p>Des mélodies reprises de génération en génération, pour porter les couleurs du début jusqu’au coup de sifflet final.</p>
+        </article>
+        <article class="value">
+          <span class="value-number">02 /</span>
+          <h3>Les couleurs</h3>
+          <p>Écharpes, drapeaux et tifos composent un spectacle collectif, préparé avec patience et partagé avec fierté.</p>
+        </article>
+        <article class="value">
+          <span class="value-number">03 /</span>
+          <h3>Le collectif</h3>
+          <p>La ferveur se construit ensemble : encourager son équipe, accueillir les nouveaux et faire vivre sa passion dans le respect.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" id="esprit" aria-labelledby="closing-title">
+      <div class="wrap closing-inner">
+        <div>
+          <p class="section-label">L’esprit parisien</p>
+          <h2 id="closing-title">Une passion qui<br>ne connaît pas <em>de frontières.</em></h2>
+          <p>Du Parc aux rues de la capitale, Paris se raconte aussi par celles et ceux qui le soutiennent.</p>
+        </div>
+        <a class="button" href="#accueil">Retour en tribune <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-brand">Paris en tribune · 2026</span>
+      <p>Site indépendant, non officiel et sans affiliation avec le Paris Saint-Germain ou le Collectif Ultras Paris.</p>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>
