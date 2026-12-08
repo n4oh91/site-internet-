@@ -3,549 +3,412 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071329">
-  <meta name="description" content="Découvrez le Paris Saint-Germain : son histoire, ses matchs et la passion parisienne en bleu et rouge.">
-  <title>Paris Saint-Germain — Le football en bleu et rouge</title>
+  <meta name="theme-color" content="#f6f0df">
+  <meta name="description" content="Le Bureau du Report : un service public fictif pour remettre les choses à demain avec panache.">
+  <title>Le Bureau du Report — On s’y met demain</title>
   <style>
     :root {
-      color-scheme: dark;
-      --navy: #071329;
-      --navy-light: #102344;
-      --red: #ef3340;
-      --blue: #1d5ddb;
-      --white: #f5f4ef;
-      --muted: #a7b2c5;
-      --line: rgba(245, 244, 239, .16);
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light;
+      --paper: #f6f0df;
+      --ink: #25243a;
+      --muted: #6f6b78;
+      --orange: #ff6947;
+      --yellow: #ffd84d;
+      --green: #b8e3a1;
+      --lilac: #d7c8f5;
+      --line: rgba(37, 36, 58, .18);
+      --shadow: 5px 5px 0 var(--ink);
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--navy);
-      color: var(--white);
-      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
+    button, a { font: inherit; }
     a { color: inherit; }
-    button { font: inherit; }
-    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    button { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
 
-    .topline {
-      padding: 11px 24px;
-      background: var(--red);
-      color: white;
+    .announcement {
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--paper);
       text-align: center;
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font-size: .68rem;
+      font-size: .75rem;
       font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-    header {
-      position: absolute;
-      z-index: 5;
-      top: 42px;
-      left: 0;
-      width: 100%;
-      border-bottom: 1px solid rgba(255,255,255,.2);
-    }
+    header { border-bottom: 1px solid var(--line); }
     .nav {
-      min-height: 82px;
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 30px;
+      gap: 20px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      font-size: .85rem;
+      font-weight: 1000;
+      letter-spacing: -.04em;
       text-decoration: none;
-      font-size: .78rem;
-      line-height: 1.05;
-      font-weight: 900;
-      letter-spacing: .13em;
       text-transform: uppercase;
     }
-    .brand-mark {
+    .brand-icon {
       display: grid;
-      place-items: center;
       width: 42px;
       height: 42px;
-      border: 1px solid rgba(255,255,255,.7);
+      place-items: center;
+      border: 2px solid var(--ink);
       border-radius: 50%;
-      color: white;
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      letter-spacing: -.08em;
+      background: var(--yellow);
+      font-size: 1.35rem;
+      transform: rotate(-9deg);
     }
-    .brand small {
-      display: block;
-      margin-top: 5px;
-      color: #c3ccda;
-      font-size: .57rem;
-      font-weight: 500;
-      letter-spacing: .2em;
-    }
-    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links { display: flex; gap: 24px; }
     .nav-links a {
-      text-decoration: none;
-      color: #e2e7ef;
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      transition: color .2s ease;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible { color: #ff6570; }
-    .menu-toggle {
-      display: none;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: white;
-      padding: 10px 12px;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      font-size: .7rem;
-      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 800;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
     }
 
     .hero {
       position: relative;
-      isolation: isolate;
-      min-height: 780px;
-      height: min(920px, 100svh);
-      display: flex;
-      align-items: end;
       overflow: hidden;
+      padding: clamp(72px, 10vw, 130px) 0 94px;
       background:
-        radial-gradient(ellipse at 75% 48%, rgba(32,90,178,.36), transparent 34%),
-        linear-gradient(110deg, #071329 5%, rgba(7,19,41,.82) 48%, rgba(7,19,41,.18) 100%),
-        linear-gradient(180deg, #132950 0%, #09172e 64%, #071329 100%);
+        radial-gradient(circle at 88% 20%, rgba(255,255,255,.55) 0 2px, transparent 3px) 0 0 / 28px 28px,
+        var(--yellow);
     }
-    .hero-photo { position: absolute; z-index: -1; inset: 0; }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; opacity: .68; }
-    .hero-photo::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-      background: linear-gradient(90deg, rgba(7,19,41,.93) 0%, rgba(7,19,41,.68) 48%, rgba(7,19,41,.18) 100%);
-    }
-    .hero::before {
-      position: absolute;
-      z-index: -1;
-      content: "";
-      width: min(72vw, 900px);
-      aspect-ratio: 1;
-      right: -2%;
-      top: 11%;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.13);
-      box-shadow: 0 0 0 36px rgba(255,255,255,.025), 0 0 0 100px rgba(255,255,255,.02);
-    }
-    .hero::after {
-      position: absolute;
-      z-index: -1;
-      content: "PARIS";
-      right: 3%;
-      top: 22%;
-      color: rgba(255,255,255,.045);
-      font-size: clamp(8rem, 27vw, 26rem);
-      line-height: .8;
-      font-weight: 900;
-      letter-spacing: -.09em;
-      writing-mode: vertical-rl;
-    }
-    .stadium-lights {
-      position: absolute;
-      top: 28%;
-      right: 13%;
-      width: 230px;
-      height: 90px;
-      opacity: .8;
-      background: radial-gradient(ellipse, rgba(255,255,255,.2), transparent 68%);
-      filter: blur(8px);
-    }
-    .hero-content { position: relative; z-index: 1; padding: 0 0 100px; max-width: 760px; }
-    .eyebrow {
-      display: flex;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
       align-items: center;
-      gap: 12px;
-      margin: 0 0 22px;
-      color: #ff6570;
+      gap: 50px;
+    }
+    .eyebrow, .section-kicker {
+      margin: 0 0 18px;
       font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .22em;
+      font-weight: 1000;
+      letter-spacing: .13em;
       text-transform: uppercase;
     }
-    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    .eyebrow { display: inline-block; padding: 8px 11px; background: var(--paper); transform: rotate(-2deg); }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
     h1 {
+      max-width: 720px;
       margin: 0;
-      max-width: 780px;
-      font-family: var(--serif);
-      font-size: clamp(4rem, 9.5vw, 8.5rem);
-      font-weight: 400;
-      letter-spacing: -.065em;
-      line-height: .88;
+      font-size: clamp(3.8rem, 9.5vw, 8rem);
+      font-weight: 1000;
+      letter-spacing: -.095em;
+      line-height: .83;
     }
-    h1 em { color: #ff4d5a; font-weight: 400; }
-    .hero-copy {
-      max-width: 450px;
-      margin: 27px 0 31px;
-      color: #c5cede;
-      font-size: 1rem;
-      line-height: 1.7;
-    }
+    h1 span { color: var(--orange); text-shadow: 3px 3px 0 var(--ink); }
+    .hero-copy { max-width: 490px; margin: 26px 0 28px; font-size: 1.05rem; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .button {
       display: inline-flex;
+      min-height: 48px;
       align-items: center;
-      gap: 18px;
-      min-height: 50px;
-      padding: 0 20px;
-      background: var(--red);
+      justify-content: center;
+      gap: 9px;
+      padding: 0 17px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
       color: white;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 900;
       text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      font-size: .72rem;
-      font-weight: 800;
-      transition: background .2s ease, transform .2s ease;
+      transition: transform .15s ease, box-shadow .15s ease;
     }
-    .button:hover { background: #d91e2c; transform: translateY(-2px); }
-    .button span { font-size: 1rem; }
-    .hero-index {
+    .button:hover { box-shadow: 3px 3px 0 var(--ink); transform: translate(-2px, -2px); }
+    .button-secondary { background: var(--paper); color: var(--ink); }
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 330px;
+      place-items: center;
+    }
+    .sun {
       position: absolute;
-      z-index: 1;
-      right: max(24px, calc((100vw - 1180px) / 2));
-      bottom: 105px;
-      color: #bec8d8;
-      font-size: .66rem;
-      letter-spacing: .2em;
-      writing-mode: vertical-rl;
-      text-transform: uppercase;
+      width: min(290px, 74vw);
+      aspect-ratio: 1;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 9px 9px 0 var(--ink);
+      transform: rotate(7deg);
     }
-
+    .mascot {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(9rem, 21vw, 15rem);
+      line-height: 1;
+      filter: drop-shadow(5px 6px 0 rgba(37,36,58,.28));
+      transform: rotate(-10deg);
+    }
+    .sticker {
+      position: absolute;
+      z-index: 2;
+      right: 2%;
+      bottom: 10%;
+      max-width: 160px;
+      padding: 12px 14px;
+      border: 2px solid var(--ink);
+      background: var(--green);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: .8rem;
+      font-weight: 1000;
+      line-height: 1.2;
+      text-align: center;
+      transform: rotate(8deg);
+    }
     .ticker {
       overflow: hidden;
-      padding: 17px 0;
-      background: var(--red);
-      color: white;
+      padding: 13px 0;
+      background: var(--orange);
+      border-block: 2px solid var(--ink);
     }
     .ticker-track {
       display: flex;
       width: max-content;
-      gap: 32px;
-      align-items: center;
-      animation: ticker 34s linear infinite;
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      font-style: italic;
+      gap: 30px;
+      animation: ticker 30s linear infinite;
+      font-size: .8rem;
+      font-weight: 1000;
+      letter-spacing: .09em;
+      text-transform: uppercase;
       white-space: nowrap;
     }
-    .ticker-track span { display: inline-flex; align-items: center; gap: 32px; }
-    .ticker-track span::after { content: "✦"; font-family: var(--sans); font-size: .7rem; }
+    .ticker-track span::after { content: " ✦"; margin-left: 30px; }
     @keyframes ticker { to { transform: translateX(-50%); } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
 
-    section { scroll-margin-top: 30px; }
-    .intro { padding: 122px 0 128px; }
-    .section-label {
-      margin: 0 0 24px;
-      color: #ff6570;
-      font-size: .68rem;
-      font-weight: 800;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; }
-    .intro h2, .history h2, .tribune h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 400;
-      letter-spacing: -.045em;
-      line-height: .98;
-    }
-    .intro h2 { font-size: clamp(2.7rem, 5vw, 5.2rem); }
-    .intro h2 em { color: #ff6570; }
-    .intro-text { padding-top: 42px; }
-    .intro-text p {
-      margin: 0 0 20px;
-      color: #c0cada;
-      font-size: 1.05rem;
-      line-height: 1.8;
-    }
-    .intro-text p:first-child { color: var(--white); font-family: var(--serif); font-size: 1.45rem; line-height: 1.45; }
-
-    .history {
-      padding: 105px 0 120px;
-      background: #0c1c37;
-    }
-    .history-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 62px; }
-    .history h2 { max-width: 500px; font-size: clamp(3rem, 6vw, 5.7rem); }
-    .history-head > p { max-width: 280px; margin: 0 0 5px; color: var(--muted); line-height: 1.7; font-size: .9rem; }
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-    }
-    .moment { position: relative; padding: 28px 34px 0 0; }
-    .moment::before {
-      position: absolute;
-      top: -5px;
-      left: 0;
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 0 5px #0c1c37;
-    }
-    .moment time { display: block; margin: 0 0 19px; color: #ff6570; font-family: var(--serif); font-size: 2.8rem; }
-    .moment h3 { margin: 0 0 12px; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
-    .moment p { max-width: 300px; margin: 0; color: var(--muted); line-height: 1.7; font-size: .88rem; }
-
-    .tribune { padding: 122px 0 128px; }
-    .tribune-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 52px; }
-    .tribune h2 { max-width: 650px; font-size: clamp(3.2rem, 7vw, 6.8rem); }
-    .tribune h2 em { color: #ff6570; }
-    .tribune-intro { max-width: 290px; color: var(--muted); line-height: 1.7; font-size: .9rem; }
-    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .value {
-      min-height: 230px;
-      padding: 30px;
-      background: var(--navy);
-      transition: background .2s ease;
-    }
-    .value:hover { background: #0c1c37; }
-    .value-number { color: #ff6570; font-family: var(--serif); font-size: 1.2rem; }
-    .value h3 { margin: 35px 0 11px; font-family: var(--serif); font-size: 1.7rem; font-weight: 400; }
-    .value p { max-width: 280px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
-
-    .gallery { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; }
-    .gallery figure { min-width: 0; margin: 0; background: #0c1c37; }
-    .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .gallery figcaption { padding: 16px 18px 19px; color: #d6deea; font-family: var(--serif); font-size: 1.1rem; }
-
-    .closing {
+    section { scroll-margin-top: 24px; }
+    .excuse-section { padding: 100px 0; }
+    .excuse-card {
       position: relative;
-      overflow: hidden;
-      padding: 104px 0;
-      background: linear-gradient(105deg, #143d88, #0b1c39 70%);
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 50px;
+      padding: clamp(26px, 6vw, 64px);
+      border: 2px solid var(--ink);
+      background: white;
+      box-shadow: var(--shadow);
     }
-    .closing::after {
-      position: absolute;
-      content: "PARIS";
-      right: -2%;
-      bottom: -31%;
-      color: rgba(255,255,255,.045);
-      font-size: clamp(7rem, 23vw, 21rem);
+    .section-kicker { color: var(--orange); }
+    h2 {
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 1000;
+      letter-spacing: -.08em;
+      line-height: .9;
+    }
+    .excuse-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+    .excuse-quote {
+      min-height: 100px;
+      margin: 0 0 24px;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
       font-weight: 900;
-      letter-spacing: -.1em;
-      line-height: 1;
-      pointer-events: none;
+      letter-spacing: -.045em;
+      line-height: 1.2;
     }
-    .closing-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
-    .closing h2 { max-width: 650px; margin: 0; font-family: var(--serif); font-size: clamp(2.7rem, 6vw, 5.4rem); font-weight: 400; line-height: .98; letter-spacing: -.05em; }
-    .closing h2 em { color: #ff6570; }
-    .closing p { max-width: 280px; margin: 18px 0 0; color: #c5cede; line-height: 1.7; font-size: .88rem; }
-    .closing .button { flex-shrink: 0; }
+    .excuse-note { margin: 17px 0 0; color: var(--muted); font-size: .8rem; }
 
-    footer { padding: 28px 0; background: #050e1d; }
+    .services { padding: 82px 0 100px; background: var(--lilac); border-block: 2px solid var(--ink); }
+    .services-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+    .services-head h2 { max-width: 650px; }
+    .services-head > p { max-width: 250px; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      min-height: 220px;
+      padding: 24px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .card:nth-child(2) { background: var(--green); transform: rotate(1deg); }
+    .card:nth-child(3) { background: var(--yellow); transform: rotate(-1deg); }
+    .card-icon { font-size: 2rem; }
+    .card h3 { margin: 22px 0 9px; font-size: 1.15rem; letter-spacing: -.04em; }
+    .card p { margin: 0; color: #565260; font-size: .9rem; line-height: 1.55; }
+
+    .closing { padding: 90px 0; text-align: center; }
+    .closing h2 { max-width: 720px; margin: 0 auto; }
+    .closing p { max-width: 490px; margin: 20px auto 25px; color: var(--muted); line-height: 1.65; }
+    footer { padding: 22px 0; background: var(--ink); color: var(--paper); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .footer-brand { color: #dfe5ed; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    footer p { margin: 0; color: #8491a5; font-size: .72rem; line-height: 1.5; text-align: right; }
+    footer p { margin: 0; font-size: .75rem; }
+    .footer-stamp { color: var(--yellow); font-size: .72rem; font-weight: 900; text-transform: uppercase; }
 
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 40px, 560px); }
-      .topline { font-size: .58rem; }
-      header { top: 38px; }
-      .nav { min-height: 72px; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        position: absolute;
-        top: 71px;
-        left: 0;
-        right: 0;
-        display: none;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 20px 20px;
-        background: #071329;
-        border-bottom: 1px solid var(--line);
-      }
-      .nav-links.is-open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 15px 0; border-top: 1px solid var(--line); }
-      .hero { min-height: 700px; height: 92svh; }
-      .hero-content { padding-bottom: 76px; }
-      .hero-index { bottom: 34px; right: 20px; }
-      .hero::before { width: 95vw; right: -34%; top: 12%; }
-      .hero::after { right: -5%; top: 22%; }
-      .intro, .tribune { padding: 84px 0; }
-      .intro-grid { grid-template-columns: 1fr; gap: 20px; }
-      .intro-text { padding-top: 8px; }
-      .history { padding: 82px 0 88px; }
-      .history-head, .tribune-head { display: block; margin-bottom: 42px; }
-      .history-head > p, .tribune-intro { margin-top: 22px; }
-      .timeline { grid-template-columns: 1fr; margin-left: 5px; border-top: 0; border-left: 1px solid var(--line); }
-      .moment { padding: 0 0 34px 26px; }
-      .moment::before { top: 8px; left: -5px; }
-      .moment time { margin-bottom: 9px; font-size: 2.2rem; }
-      .values { grid-template-columns: 1fr; }
-      .gallery { grid-template-columns: 1fr; gap: 14px; }
-      .gallery img { aspect-ratio: 16 / 10; }
-      .value { min-height: 190px; }
-      .value h3 { margin-top: 22px; }
-      .closing { padding: 80px 0; }
-      .closing-inner { display: block; }
-      .closing .button { margin-top: 28px; }
+    @media (max-width: 720px) {
+      .nav { min-height: 66px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .68rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-art { min-height: 270px; }
+      .sun { width: 230px; }
+      .mascot { font-size: 11rem; }
+      .sticker { right: 8%; bottom: 4%; }
+      .excuse-section { padding: 72px 0; }
+      .excuse-card { grid-template-columns: 1fr; gap: 28px; }
+      .services { padding: 70px 0 80px; }
+      .services-head { display: block; }
+      .services-head > p { margin-top: 18px; }
+      .cards { grid-template-columns: 1fr; gap: 18px; }
+      .card { min-height: 0; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
-      footer p { text-align: left; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: .62rem; }
+      .brand { font-size: .72rem; }
+      .brand-icon { width: 36px; height: 36px; }
+      .actions { flex-direction: column; align-items: stretch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="topline">Paris Saint-Germain · Le football en bleu et rouge</div>
+  <div class="announcement">Service public fictif · efficacité reportée à demain</div>
 
   <header>
     <nav class="nav wrap" aria-label="Navigation principale">
-      <a class="brand" href="#accueil" aria-label="Paris Saint-Germain, accueil">
-        <span class="brand-mark" aria-hidden="true">P</span>
-        <span>Paris Saint-Germain<small>Le club, les matchs, Paris</small></span>
+      <a class="brand" href="#accueil">
+        <span class="brand-icon" aria-hidden="true">⌛</span>
+        <span>Le Bureau du Report</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <div class="nav-links" id="nav-links">
-        <a href="#histoire">Le club</a>
-        <a href="#galerie">Les matchs</a>
-        <a href="#esprit">L’esprit parisien</a>
+      <div class="nav-links">
+        <a href="#excuses">Nos excuses</a>
+        <a href="#services">Nos services</a>
       </div>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="accueil" aria-labelledby="hero-title">
-      <div class="hero-photo" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="" fetchpriority="high">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Guichet ouvert. Motivation absente.</p>
+          <h1 id="hero-title">On s’y met <span>demain.</span></h1>
+          <p class="hero-copy">Bienvenue au Bureau du Report, l’administration qui transforme « je le fais tout de suite » en « après juste une petite vidéo » depuis des générations.</p>
+          <div class="actions">
+            <a class="button" href="#excuses">Reporter ma tâche <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#services">Découvrir nos services</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Un croissant fatigué, mascotte du Bureau du Report">
+          <div class="sun" aria-hidden="true"></div>
+          <p class="mascot" aria-hidden="true">🥐</p>
+          <div class="sticker">Notre directeur.<br>Il est en pause.</div>
+        </div>
       </div>
-      <div class="stadium-lights" aria-hidden="true"></div>
-      <div class="wrap hero-content">
-        <p class="eyebrow">Paris · Depuis 1970</p>
-        <h1 id="hero-title">Une ville.<br>Un club.<br><em>Paris.</em></h1>
-        <p class="hero-copy">Du Parc des Princes aux grandes soirées européennes, le Paris Saint-Germain fait vibrer la capitale en bleu et rouge.</p>
-        <a class="button" href="#histoire">Découvrir le club <span aria-hidden="true">→</span></a>
-      </div>
-      <span class="hero-index" aria-hidden="true">Parc des Princes · Paris</span>
     </section>
 
-    <div class="ticker" aria-label="Paris, à jamais">
+    <div class="ticker" aria-label="Nos engagements">
       <div class="ticker-track" aria-hidden="true">
-        <span>Paris est magique</span><span>Depuis 1970</span><span>Bleu et rouge, toujours</span><span>Paris est magique</span><span>Depuis 1970</span><span>Bleu et rouge, toujours</span>
+        <span>Votre productivité est entre de bonnes mains</span>
+        <span>Ces mains tiennent un café</span>
+        <span>Reprise dans cinq minutes</span>
+        <span>Votre productivité est entre de bonnes mains</span>
+        <span>Ces mains tiennent un café</span>
+        <span>Reprise dans cinq minutes</span>
       </div>
     </div>
 
-    <section class="intro wrap" aria-labelledby="intro-title">
-      <div class="intro-grid">
+    <section class="excuse-section wrap" id="excuses" aria-labelledby="excuse-title">
+      <div class="excuse-card">
         <div>
-          <p class="section-label">Le club de la capitale</p>
-          <h2 id="intro-title">Paris joue<br>à domicile.<br><em>Depuis 1970.</em></h2>
+          <p class="section-kicker">Formulaire officiel n° « plus tard »</p>
+          <h2 id="excuse-title">Une excuse en béton.</h2>
         </div>
-        <div class="intro-text">
-          <p>Né à Paris, le Paris Saint-Germain porte les couleurs de la capitale sur les pelouses de France et d’Europe.</p>
-          <p>Depuis sa création, le club a écrit son histoire au Parc des Princes, porté par ses joueurs et par des supporters qui remplissent chaque match d’une énergie unique.</p>
-          <p>Cette page indépendante célèbre le club, ses grandes dates et l’atmosphère des soirs de match — sans affiliation officielle avec le PSG.</p>
+        <div class="excuse-content">
+          <p class="excuse-quote" id="excuse-output" aria-live="polite">« Je ne peux pas commencer maintenant, mon ordinateur a l’air de réfléchir. »</p>
+          <button class="button" id="excuse-button" type="button">Fournir une autre excuse <span aria-hidden="true">↻</span></button>
+          <p class="excuse-note">Excuses générées par notre service juridique (un hamster avec une cravate).</p>
         </div>
       </div>
     </section>
 
-    <section class="history" id="histoire" aria-labelledby="history-title">
+    <section class="services" id="services" aria-labelledby="services-title">
       <div class="wrap">
-        <div class="history-head">
+        <div class="services-head">
           <div>
-            <p class="section-label">Une histoire parisienne</p>
-            <h2 id="history-title">Plus de cinquante ans<br>en bleu et rouge.</h2>
+            <p class="section-kicker">Nos prestations hautement spécialisées</p>
+            <h2 id="services-title">On s’occupe de ne pas s’en occuper.</h2>
           </div>
-          <p>Quelques dates qui racontent la naissance et les premiers grands succès du Paris Saint-Germain.</p>
+          <p>Un accompagnement humain, vague et généralement accompagné d’un biscuit.</p>
         </div>
-        <div class="timeline">
-          <article class="moment">
-            <time datetime="1970">1970</time>
-            <h3>La naissance du club</h3>
-            <p>Le Paris Saint-Germain est fondé, avec l’ambition de donner à la capitale un grand club de football.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">📅</span>
+            <h3>Réunion de préparation</h3>
+            <p>Pour organiser la réunion où l’on décidera quand commencer à organiser la tâche.</p>
           </article>
-          <article class="moment">
-            <time datetime="1986">1986</time>
-            <h3>Premier titre de champion</h3>
-            <p>Le PSG remporte son premier championnat de France et inscrit son nom au palmarès national.</p>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">☕</span>
+            <h3>Pause stratégique</h3>
+            <p>Durée estimée : cinq minutes. Durée réelle : le temps qu’il faut pour raconter toute l’histoire du café.</p>
           </article>
-          <article class="moment">
-            <time datetime="1996">1996</time>
-            <h3>Une première européenne</h3>
-            <p>Le club remporte la Coupe des vainqueurs de coupe, premier trophée européen majeur de son histoire.</p>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🧠</span>
+            <h3>Réflexion intensive</h3>
+            <p>Nous fixons la tâche très fort jusqu’à ce qu’elle se sente mal et parte d’elle-même.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="tribune wrap" id="galerie" aria-labelledby="tribune-title">
-      <div class="tribune-head">
-        <div>
-          <p class="section-label">Au plus près du terrain</p>
-          <h2 id="tribune-title">Les soirs de<br><em>match.</em></h2>
-        </div>
-        <p class="tribune-intro">Le jeu, le stade et l’intensité du football : quelques images pour retrouver l’ambiance d’une soirée au stade.</p>
-      </div>
-      <div class="gallery">
-        <figure>
-          <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Vue panoramique d’un stade de football pendant un match" loading="lazy" decoding="async">
-          <figcaption>Le stade s’embrase</figcaption>
-        </figure>
-        <figure>
-          <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Un joueur en pleine action sur le terrain" loading="lazy" decoding="async">
-          <figcaption>Au cœur de l’action</figcaption>
-        </figure>
-        <figure>
-          <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Un match de football disputé sous les projecteurs" loading="lazy" decoding="async">
-          <figcaption>La magie des projecteurs</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="closing" id="esprit" aria-labelledby="closing-title">
-      <div class="wrap closing-inner">
-        <div>
-          <p class="section-label">Ici, c’est Paris</p>
-          <h2 id="closing-title">Le rendez-vous<br>est pris au <em>Parc.</em></h2>
-          <p>Un club, une ville et des soirs de match qui rassemblent Paris autour du ballon.</p>
-        </div>
-        <a class="button" href="#accueil">Retour à l’accueil <span aria-hidden="true">↑</span></a>
-      </div>
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <p class="section-kicker">Merci de votre patience</p>
+      <h2 id="closing-title">Votre demande est importante pour nous.</h2>
+      <p>Elle sera traitée dans l’ordre d’arrivée, juste après le déjeuner, la pause-café et une petite vérification de la météo.</p>
+      <a class="button" href="#accueil">Retourner ne rien faire <span aria-hidden="true">↑</span></a>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-inner">
-      <span class="footer-brand">Paris Saint-Germain · 2026</span>
-      <p>Site indépendant et non officiel. Photos d’illustration : Unsplash ; elles ne représentent pas nécessairement le PSG.</p>
+      <p>© Le Bureau du Report · Fondé un jour, probablement.</p>
+      <span class="footer-stamp">Aucun travail n’a été commencé pendant la création de ce site.</span>
     </div>
   </footer>
+
   <script>
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
+    const excuses = [
+      "« Je ne peux pas commencer maintenant, mon ordinateur a l’air de réfléchir. »",
+      "« J’attends le bon moment. Il devrait arriver entre jamais et mardi. »",
+      "« Je préfère laisser décanter l’idée. Elle est encore gazeuse. »",
+      "« J’ai déjà ouvert l’onglet. C’est le début d’un long partenariat. »",
+      "« Je suis en réunion avec moi-même et nous n’avons pas encore de décision. »",
+      "« Il faut que je vérifie si cette tâche peut être faite par un pigeon. »",
+      "« Je ne procrastine pas : je laisse une chance à une meilleure version de moi-même. »"
+    ];
+    const excuseOutput = document.querySelector("#excuse-output");
+    const excuseButton = document.querySelector("#excuse-button");
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isOpen));
-      navLinks.classList.toggle("is-open", !isOpen);
-    });
-
-    navLinks.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        navLinks.classList.remove("is-open");
-      }
+    excuseButton.addEventListener("click", () => {
+      const currentExcuse = excuseOutput.textContent;
+      const alternatives = excuses.filter((excuse) => excuse !== currentExcuse);
+      excuseOutput.textContent = alternatives[Math.floor(Math.random() * alternatives.length)];
     });
   </script>
 </body>
