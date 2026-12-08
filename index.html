@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071329">
-  <meta name="description" content="Un hommage indépendant à la culture des tribunes parisiennes : passion, chants et histoire des supporters du PSG.">
-  <title>Paris en tribune — La passion en bleu et rouge</title>
+  <meta name="description" content="Découvrez le Paris Saint-Germain : son histoire, ses matchs et la passion parisienne en bleu et rouge.">
+  <title>Paris Saint-Germain — Le football en bleu et rouge</title>
   <style>
     :root {
       color-scheme: dark;
@@ -125,6 +125,14 @@
         linear-gradient(110deg, #071329 5%, rgba(7,19,41,.82) 48%, rgba(7,19,41,.18) 100%),
         linear-gradient(180deg, #132950 0%, #09172e 64%, #071329 100%);
     }
+    .hero-photo { position: absolute; z-index: -1; inset: 0; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; opacity: .68; }
+    .hero-photo::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, rgba(7,19,41,.93) 0%, rgba(7,19,41,.68) 48%, rgba(7,19,41,.18) 100%);
+    }
     .hero::before {
       position: absolute;
       z-index: -1;
@@ -160,7 +168,7 @@
       background: radial-gradient(ellipse, rgba(255,255,255,.2), transparent 68%);
       filter: blur(8px);
     }
-    .hero-content { padding: 0 0 100px; max-width: 760px; }
+    .hero-content { position: relative; z-index: 1; padding: 0 0 100px; max-width: 760px; }
     .eyebrow {
       display: flex;
       align-items: center;
@@ -209,6 +217,7 @@
     .button span { font-size: 1rem; }
     .hero-index {
       position: absolute;
+      z-index: 1;
       right: max(24px, calc((100vw - 1180px) / 2));
       bottom: 105px;
       color: #bec8d8;
@@ -302,6 +311,7 @@
     .tribune { padding: 122px 0 128px; }
     .tribune-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 52px; }
     .tribune h2 { max-width: 650px; font-size: clamp(3.2rem, 7vw, 6.8rem); }
+    .tribune h2 em { color: #ff6570; }
     .tribune-intro { max-width: 290px; color: var(--muted); line-height: 1.7; font-size: .9rem; }
     .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
     .value {
@@ -314,6 +324,11 @@
     .value-number { color: #ff6570; font-family: var(--serif); font-size: 1.2rem; }
     .value h3 { margin: 35px 0 11px; font-family: var(--serif); font-size: 1.7rem; font-weight: 400; }
     .value p { max-width: 280px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+
+    .gallery { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; }
+    .gallery figure { min-width: 0; margin: 0; background: #0c1c37; }
+    .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .gallery figcaption { padding: 16px 18px 19px; color: #d6deea; font-family: var(--serif); font-size: 1.1rem; }
 
     .closing {
       position: relative;
@@ -380,6 +395,8 @@
       .moment::before { top: 8px; left: -5px; }
       .moment time { margin-bottom: 9px; font-size: 2.2rem; }
       .values { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; gap: 14px; }
+      .gallery img { aspect-ratio: 16 / 10; }
       .value { min-height: 190px; }
       .value h3 { margin-top: 22px; }
       .closing { padding: 80px 0; }
@@ -391,18 +408,18 @@
   </style>
 </head>
 <body>
-  <div class="topline">Une passion, une ville, une tribune — Paris</div>
+  <div class="topline">Paris Saint-Germain · Le football en bleu et rouge</div>
 
   <header>
     <nav class="nav wrap" aria-label="Navigation principale">
-      <a class="brand" href="#accueil" aria-label="Paris en tribune, accueil">
+      <a class="brand" href="#accueil" aria-label="Paris Saint-Germain, accueil">
         <span class="brand-mark" aria-hidden="true">P</span>
-        <span>Paris en tribune<small>La passion en bleu et rouge</small></span>
+        <span>Paris Saint-Germain<small>Le club, les matchs, Paris</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <div class="nav-links" id="nav-links">
-        <a href="#histoire">Histoire</a>
-        <a href="#tribune">La tribune</a>
+        <a href="#histoire">Le club</a>
+        <a href="#galerie">Les matchs</a>
         <a href="#esprit">L’esprit parisien</a>
       </div>
     </nav>
@@ -410,32 +427,35 @@
 
   <main>
     <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="" fetchpriority="high">
+      </div>
       <div class="stadium-lights" aria-hidden="true"></div>
       <div class="wrap hero-content">
-        <p class="eyebrow">Au rythme de la capitale</p>
-        <h1 id="hero-title">Le cœur<br>bat en <em>tribune.</em></h1>
-        <p class="hero-copy">Des chants qui résonnent, des couleurs qui rassemblent, et Paris dans la voix. Plongée au cœur de la culture des supporters du PSG.</p>
-        <a class="button" href="#histoire">Découvrir l’histoire <span aria-hidden="true">→</span></a>
+        <p class="eyebrow">Paris · Depuis 1970</p>
+        <h1 id="hero-title">Une ville.<br>Un club.<br><em>Paris.</em></h1>
+        <p class="hero-copy">Du Parc des Princes aux grandes soirées européennes, le Paris Saint-Germain fait vibrer la capitale en bleu et rouge.</p>
+        <a class="button" href="#histoire">Découvrir le club <span aria-hidden="true">→</span></a>
       </div>
-      <span class="hero-index" aria-hidden="true">48° 50′ 29″ N — 2° 15′ 11″ E</span>
+      <span class="hero-index" aria-hidden="true">Parc des Princes · Paris</span>
     </section>
 
     <div class="ticker" aria-label="Paris, à jamais">
       <div class="ticker-track" aria-hidden="true">
-        <span>Paris est magique</span><span>Une ville, une passion</span><span>Bleu et rouge, toujours</span><span>Paris est magique</span><span>Une ville, une passion</span><span>Bleu et rouge, toujours</span>
+        <span>Paris est magique</span><span>Depuis 1970</span><span>Bleu et rouge, toujours</span><span>Paris est magique</span><span>Depuis 1970</span><span>Bleu et rouge, toujours</span>
       </div>
     </div>
 
     <section class="intro wrap" aria-labelledby="intro-title">
       <div class="intro-grid">
         <div>
-          <p class="section-label">Bien plus qu’un match</p>
-          <h2 id="intro-title">Une voix.<br>Des milliers.<br><em>Paris.</em></h2>
+          <p class="section-label">Le club de la capitale</p>
+          <h2 id="intro-title">Paris joue<br>à domicile.<br><em>Depuis 1970.</em></h2>
         </div>
         <div class="intro-text">
-          <p>Dans les tribunes, chaque soir de match devient un rendez-vous avec la ville.</p>
-          <p>Les supporters donnent au football sa bande-son : un refrain repris à l’unisson, une écharpe levée, une émotion partagée. Cette ferveur populaire fait partie de l’histoire du Paris Saint-Germain et de son lien avec la capitale.</p>
-          <p>Un regard indépendant sur une culture vivante, façonnée par des générations de passionnés — au stade comme partout où Paris se rassemble.</p>
+          <p>Né à Paris, le Paris Saint-Germain porte les couleurs de la capitale sur les pelouses de France et d’Europe.</p>
+          <p>Depuis sa création, le club a écrit son histoire au Parc des Princes, porté par ses joueurs et par des supporters qui remplissent chaque match d’une énergie unique.</p>
+          <p>Cette page indépendante célèbre le club, ses grandes dates et l’atmosphère des soirs de match — sans affiliation officielle avec le PSG.</p>
         </div>
       </div>
     </section>
@@ -444,74 +464,71 @@
       <div class="wrap">
         <div class="history-head">
           <div>
-            <p class="section-label">Des tribunes, une mémoire</p>
-            <h2 id="history-title">Le fil d’une<br>histoire parisienne.</h2>
+            <p class="section-label">Une histoire parisienne</p>
+            <h2 id="history-title">Plus de cinquante ans<br>en bleu et rouge.</h2>
           </div>
-          <p>Quelques repères pour comprendre comment la passion des tribunes s’est inscrite dans le paysage du club.</p>
+          <p>Quelques dates qui racontent la naissance et les premiers grands succès du Paris Saint-Germain.</p>
         </div>
         <div class="timeline">
           <article class="moment">
-            <time datetime="1985">1985</time>
-            <h3>Les premiers groupes</h3>
-            <p>Les supporters organisés prennent place au Parc des Princes et font grandir une culture de tribune aux couleurs de Paris.</p>
+            <time datetime="1970">1970</time>
+            <h3>La naissance du club</h3>
+            <p>Le Paris Saint-Germain est fondé, avec l’ambition de donner à la capitale un grand club de football.</p>
           </article>
           <article class="moment">
-            <time>Les années 90</time>
-            <h3>Une identité s’affirme</h3>
-            <p>Chants, tifos et rendez-vous les jours de match façonnent des habitudes et une identité propre aux tribunes parisiennes.</p>
+            <time datetime="1986">1986</time>
+            <h3>Premier titre de champion</h3>
+            <p>Le PSG remporte son premier championnat de France et inscrit son nom au palmarès national.</p>
           </article>
           <article class="moment">
-            <time datetime="2016">2016</time>
-            <h3>Un nouvel élan collectif</h3>
-            <p>Le Collectif Ultras Paris voit le jour et accompagne le retour d’une animation populaire organisée au Parc des Princes.</p>
+            <time datetime="1996">1996</time>
+            <h3>Une première européenne</h3>
+            <p>Le club remporte la Coupe des vainqueurs de coupe, premier trophée européen majeur de son histoire.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="tribune wrap" id="tribune" aria-labelledby="tribune-title">
+    <section class="tribune wrap" id="galerie" aria-labelledby="tribune-title">
       <div class="tribune-head">
         <div>
-          <p class="section-label">La culture des tribunes</p>
-          <h2 id="tribune-title">La passion se<br>vit ensemble.</h2>
+          <p class="section-label">Au plus près du terrain</p>
+          <h2 id="tribune-title">Les soirs de<br><em>match.</em></h2>
         </div>
-        <p class="tribune-intro">Une tribune, c’est un collectif. Chacun y apporte sa voix, son énergie et son respect des autres.</p>
+        <p class="tribune-intro">Le jeu, le stade et l’intensité du football : quelques images pour retrouver l’ambiance d’une soirée au stade.</p>
       </div>
-      <div class="values">
-        <article class="value">
-          <span class="value-number">01 /</span>
-          <h3>Les chants</h3>
-          <p>Des mélodies reprises de génération en génération, pour porter les couleurs du début jusqu’au coup de sifflet final.</p>
-        </article>
-        <article class="value">
-          <span class="value-number">02 /</span>
-          <h3>Les couleurs</h3>
-          <p>Écharpes, drapeaux et tifos composent un spectacle collectif, préparé avec patience et partagé avec fierté.</p>
-        </article>
-        <article class="value">
-          <span class="value-number">03 /</span>
-          <h3>Le collectif</h3>
-          <p>La ferveur se construit ensemble : encourager son équipe, accueillir les nouveaux et faire vivre sa passion dans le respect.</p>
-        </article>
+      <div class="gallery">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Vue panoramique d’un stade de football pendant un match" loading="lazy" decoding="async">
+          <figcaption>Le stade s’embrase</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Un joueur en pleine action sur le terrain" loading="lazy" decoding="async">
+          <figcaption>Au cœur de l’action</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Un match de football disputé sous les projecteurs" loading="lazy" decoding="async">
+          <figcaption>La magie des projecteurs</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="closing" id="esprit" aria-labelledby="closing-title">
       <div class="wrap closing-inner">
         <div>
-          <p class="section-label">L’esprit parisien</p>
-          <h2 id="closing-title">Une passion qui<br>ne connaît pas <em>de frontières.</em></h2>
-          <p>Du Parc aux rues de la capitale, Paris se raconte aussi par celles et ceux qui le soutiennent.</p>
+          <p class="section-label">Ici, c’est Paris</p>
+          <h2 id="closing-title">Le rendez-vous<br>est pris au <em>Parc.</em></h2>
+          <p>Un club, une ville et des soirs de match qui rassemblent Paris autour du ballon.</p>
         </div>
-        <a class="button" href="#accueil">Retour en tribune <span aria-hidden="true">↑</span></a>
+        <a class="button" href="#accueil">Retour à l’accueil <span aria-hidden="true">↑</span></a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-inner">
-      <span class="footer-brand">Paris en tribune · 2026</span>
-      <p>Site indépendant, non officiel et sans affiliation avec le Paris Saint-Germain ou le Collectif Ultras Paris.</p>
+      <span class="footer-brand">Paris Saint-Germain · 2026</span>
+      <p>Site indépendant et non officiel. Photos d’illustration : Unsplash ; elles ne représentent pas nécessairement le PSG.</p>
     </div>
   </footer>
   <script>
