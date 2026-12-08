@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152e">
+  <meta name="description" content="Des premiers trophées parisiens aux sacres européens : découvrez l’histoire du palmarès du Paris Saint-Germain.">
+  <title>Paris en grand — L’histoire des trophées du PSG</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #07152e;
+      --navy-light: #102445;
+      --red: #e32645;
+      --blue: #2d66c3;
+      --white: #f7f8fb;
+      --muted: #aab6c9;
+      --line: rgba(255, 255, 255, .15);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--navy); color: var(--white); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topline { height: 5px; background: linear-gradient(90deg, var(--blue) 0 42%, var(--white) 42% 58%, var(--red) 58%); }
+    header { position: absolute; z-index: 3; inset: 5px 0 auto; border-bottom: 1px solid rgba(255,255,255,.2); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 43px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.86);
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: .77rem;
+      font-weight: 900;
+      letter-spacing: -.08em;
+    }
+    .brand-name { font-size: .8rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a { color: rgba(255,255,255,.85); font-size: .8rem; font-weight: 700; text-decoration: none; }
+    .nav-links a:hover { color: white; text-decoration: underline; text-underline-offset: 6px; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 690px;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: #101e34;
+    }
+    .hero::before, .hero::after { position: absolute; z-index: -1; content: ""; inset: 0; }
+    .hero::before {
+      background: url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
+      opacity: .43;
+    }
+    .hero::after {
+      background: linear-gradient(90deg, rgba(7,21,46,.98) 0%, rgba(7,21,46,.83) 45%, rgba(7,21,46,.2) 100%),
+        linear-gradient(0deg, var(--navy) 0%, transparent 36%);
+    }
+    .hero-content { padding: 150px 0 110px; }
+    .eyebrow, .section-kicker { margin: 0 0 18px; color: #f27b8e; font-size: .72rem; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; color: white; }
+    .eyebrow::before { width: 28px; height: 2px; background: var(--red); content: ""; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(3.7rem, 9.5vw, 8.3rem); font-weight: 900; letter-spacing: -.085em; line-height: .87; }
+    h1 span { display: block; color: #ff4863; }
+    .hero-copy { max-width: 485px; margin: 26px 0 30px; color: #d7dfeb; font-size: 1.03rem; line-height: 1.7; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 19px;
+      background: var(--red);
+      color: white;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: #c91e3b; transform: translateY(-2px); }
+    .hero-note { position: absolute; right: 24px; bottom: 76px; color: rgba(255,255,255,.74); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+    .numbers { position: relative; z-index: 1; margin-top: -1px; border-block: 1px solid var(--line); background: var(--navy); }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .number { padding: 29px 25px 31px; border-right: 1px solid var(--line); }
+    .number:first-child { border-left: 1px solid var(--line); }
+    .number strong { display: block; color: white; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 850; letter-spacing: -.07em; line-height: 1; }
+    .number span { display: block; margin-top: 10px; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+
+    .intro { padding: 115px 0 92px; }
+    .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 80px; }
+    .intro h2, .section-heading { margin: 0; font-size: clamp(2.5rem, 5.3vw, 4.7rem); font-weight: 850; letter-spacing: -.075em; line-height: .98; }
+    .intro-copy { max-width: 610px; margin: 7px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .intro-copy strong { color: white; font-weight: 750; }
+
+    .timeline-section { padding: 88px 0 110px; background: #0c1c38; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 62px; }
+    .section-heading { max-width: 620px; }
+    .section-description { max-width: 310px; margin: 0 0 3px; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .timeline::before { position: absolute; top: 0; right: 0; left: 0; height: 1px; background: var(--line); content: ""; }
+    .moment { position: relative; padding-top: 27px; }
+    .moment::before { position: absolute; top: -5px; left: 0; width: 10px; height: 10px; border: 2px solid var(--navy); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 1px var(--red); content: ""; }
+    .moment-year { margin: 0 0 12px; color: #ff7185; font-size: .76rem; font-weight: 850; letter-spacing: .13em; }
+    .moment h3 { margin: 0 0 9px; font-size: 1.17rem; font-weight: 800; letter-spacing: -.035em; }
+    .moment p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.65; }
+
+    .feature { padding: 112px 0; }
+    .feature-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(40px, 8vw, 100px); }
+    .feature-image { position: relative; min-height: 430px; overflow: hidden; background: var(--navy-light); }
+    .feature-image img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+    .image-caption { position: absolute; right: 18px; bottom: 18px; left: 18px; padding: 12px 15px; background: rgba(7,21,46,.83); color: white; font-size: .67rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .feature-copy h2 { margin: 0; font-size: clamp(2.8rem, 6vw, 5.7rem); font-weight: 850; letter-spacing: -.08em; line-height: .9; }
+    .feature-copy > p:not(.section-kicker) { margin: 23px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.75; }
+    .feature-copy strong { color: var(--white); }
+    .milestone { display: flex; align-items: center; gap: 14px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .milestone strong { color: #ff7185; font-size: 2rem; letter-spacing: -.06em; }
+    .milestone span { max-width: 190px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+
+    .gallery { padding: 85px 0 108px; background: #f2f4f8; color: var(--navy); }
+    .gallery .section-kicker { color: #c8203d; }
+    .gallery .section-top { margin-bottom: 38px; }
+    .gallery .section-description { color: #647087; }
+    .gallery-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+    .gallery-card { position: relative; min-height: 300px; overflow: hidden; background: #d6dbe4; }
+    .gallery-card img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; transition: transform .45s ease; }
+    .gallery-card:hover img { transform: scale(1.04); }
+    .gallery-card::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(7,21,46,.88)); content: ""; }
+    .gallery-caption { position: absolute; z-index: 1; right: 20px; bottom: 19px; left: 20px; color: white; }
+    .gallery-caption span { color: #ff9aab; font-size: .66rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .gallery-caption h3 { margin: 7px 0 0; font-size: 1.18rem; font-weight: 800; letter-spacing: -.03em; }
+
+    .closing { padding: 94px 0 100px; text-align: center; }
+    .closing h2 { max-width: 740px; margin: 0 auto; font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 850; letter-spacing: -.08em; line-height: .92; }
+    .closing > p:not(.section-kicker) { max-width: 520px; margin: 22px auto 28px; color: var(--muted); line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    footer p, .footer-note { margin: 0; color: var(--muted); font-size: .7rem; }
+    .footer-note { letter-spacing: .06em; text-transform: uppercase; }
+
+    @media (max-width: 800px) {
+      .hero { min-height: 620px; }
+      .hero::after { background: linear-gradient(90deg, rgba(7,21,46,.96), rgba(7,21,46,.5)), linear-gradient(0deg, var(--navy), transparent 50%); }
+      .intro-grid { grid-template-columns: 1fr; gap: 24px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); row-gap: 38px; }
+      .timeline::before { display: none; }
+      .moment { padding-top: 0; padding-left: 22px; border-left: 1px solid var(--line); }
+      .moment::before { top: 3px; left: -6px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-image { min-height: 380px; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 36px, 1160px); }
+      .nav { min-height: 70px; }
+      .brand-name { font-size: .67rem; }
+      .brand-mark { width: 38px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: .68rem; }
+      .nav-links a:first-child { display: none; }
+      .hero { min-height: 590px; }
+      .hero-content { padding: 125px 0 90px; }
+      h1 { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+      .hero-note { right: 12px; bottom: 30px; font-size: .56rem; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .number { padding: 21px 16px; }
+      .number:nth-child(odd) { border-left: 1px solid var(--line); }
+      .number:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .number strong { font-size: 2.8rem; }
+      .number span { font-size: .65rem; }
+      .intro { padding: 78px 0 72px; }
+      .timeline-section, .gallery { padding: 72px 0 80px; }
+      .section-top { display: block; margin-bottom: 40px; }
+      .section-description { margin-top: 18px; }
+      .timeline { column-gap: 18px; }
+      .moment h3 { font-size: 1rem; }
+      .moment p { font-size: .79rem; }
+      .feature { padding: 78px 0; }
+      .feature-image { min-height: 300px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card, .gallery-card img { min-height: 270px; }
+      .closing { padding: 72px 0 78px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header>
+    <nav class="nav wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Paris en grand, accueil">
+        <span class="brand-mark" aria-hidden="true">PSG</span>
+        <span class="brand-name">Paris en grand</span>
+      </a>
+      <div class="nav-links">
+        <a href="#palmares">Le palmarès</a>
+        <a href="#histoire">L’histoire</a>
+        <a href="#galerie">En images</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Depuis 1970 · Paris, France</p>
+        <h1 id="hero-title">Une histoire<br>de <span>trophées.</span></h1>
+        <p class="hero-copy">Des premières victoires au Parc des Princes aux grandes nuits européennes, retour sur les moments qui ont façonné la légende du Paris Saint-Germain.</p>
+        <a class="button" href="#palmares">Explorer le palmarès <span aria-hidden="true">↓</span></a>
+      </div>
+      <span class="hero-note">Fierté parisienne · Passion sans fin</span>
+    </section>
+
+    <section class="numbers" id="palmares" aria-label="Quelques chiffres du palmarès parisien">
+      <div class="wrap numbers-grid">
+        <div class="number"><strong>14</strong><span>titres de Ligue 1</span></div>
+        <div class="number"><strong>16</strong><span>Coupes de France</span></div>
+        <div class="number"><strong>9</strong><span>Coupes de la Ligue</span></div>
+        <div class="number"><strong>2</strong><span>Ligue des champions</span></div>
+      </div>
+    </section>
+
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <div class="intro-grid">
+        <div>
+          <p class="section-kicker">Un club, une ville</p>
+          <h2 id="intro-title">Paris écrit<br>son histoire.</h2>
+        </div>
+        <p class="intro-copy">Fondé en 1970, le Paris Saint-Germain a grandi avec sa ville. D’abord à la conquête de ses premiers titres nationaux, le club s’est imposé au fil des décennies comme une figure majeure du football français, avant d’atteindre <strong>le sommet de l’Europe</strong>. Chaque trophée raconte une génération, une équipe et une nuit inoubliable.</p>
+      </div>
+    </section>
+
+    <section class="timeline-section" id="histoire" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <p class="section-kicker">Les grandes dates</p>
+            <h2 class="section-heading" id="timeline-title">Des premiers sacres<br>à la consécration.</h2>
+          </div>
+          <p class="section-description">Quelques étapes clés d’un palmarès construit saison après saison, au cœur de la capitale.</p>
+        </div>
+        <div class="timeline">
+          <article class="moment">
+            <p class="moment-year">1982</p>
+            <h3>Premier grand frisson</h3>
+            <p>Le PSG remporte sa première Coupe de France face à Saint-Étienne, au terme d’une finale mémorable.</p>
+          </article>
+          <article class="moment">
+            <p class="moment-year">1986</p>
+            <h3>Paris au sommet</h3>
+            <p>Le club décroche son premier titre de champion de France et inscrit son nom au palmarès de la Ligue 1.</p>
+          </article>
+          <article class="moment">
+            <p class="moment-year">1996</p>
+            <h3>L’Europe en bleu et rouge</h3>
+            <p>Vainqueur de la Coupe des vainqueurs de coupe, Paris soulève son premier trophée européen majeur.</p>
+          </article>
+          <article class="moment">
+            <p class="moment-year">2025</p>
+            <h3>La grande étoile</h3>
+            <p>Le PSG remporte sa première Ligue des champions, réalise un triplé historique et conserve son titre européen la saison suivante.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="europe-title">
+      <div class="wrap feature-grid">
+        <div class="feature-image">
+          <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1400&q=85" alt="Un match de football disputé dans un stade sous les projecteurs" loading="lazy">
+          <span class="image-caption">Le football, au cœur de la fête parisienne</span>
+        </div>
+        <div class="feature-copy">
+          <p class="section-kicker">La nuit européenne</p>
+          <h2 id="europe-title">Le rêve<br>devient réalité.</h2>
+          <p>Le <strong>31 mai 2025</strong>, Paris remporte sa première Ligue des champions à Munich. Une victoire éclatante face à l’Inter Milan (5–0), symbole de l’aboutissement d’un long chemin et d’une soirée entrée dans l’histoire du club.</p>
+          <div class="milestone">
+            <strong>5–0</strong>
+            <span>Le score de la finale européenne du 31 mai 2025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galerie" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <p class="section-kicker">La passion en images</p>
+            <h2 class="section-heading" id="gallery-title">Des émotions<br>qui restent.</h2>
+          </div>
+          <p class="section-description">Le stade, le jeu, la victoire : trois images pour célébrer les grandes heures du football parisien.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1000&q=80" alt="Des joueurs de football en action sur le terrain" loading="lazy">
+            <div class="gallery-caption"><span>Le jeu</span><h3>Tout commence sur le terrain.</h3></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=850&q=80" alt="Un joueur contrôle le ballon pendant un match" loading="lazy">
+            <div class="gallery-caption"><span>Le collectif</span><h3>Ensemble, plus haut.</h3></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=850&q=80" alt="Un grand stade de football avant une rencontre" loading="lazy">
+            <div class="gallery-caption"><span>Le Parc</span><h3>Une ville derrière son club.</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <p class="section-kicker">Et l’histoire continue</p>
+      <h2 id="closing-title">Paris, toujours plus haut.</h2>
+      <p>Des premiers trophées aux nouveaux défis, le Paris Saint-Germain poursuit sa quête de victoires et fait vibrer ses supporters partout dans le monde.</p>
+      <a class="button" href="#accueil">Revenir au début <span aria-hidden="true">↑</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Site non officiel · Photos d’illustration : Unsplash.</p>
+      <span class="footer-note">Paris · Depuis 1970</span>
+    </div>
+  </footer>
+</body>
+</html>
